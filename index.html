@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع السيرة الذاتية CV</title>
+<meta name="description" content="اعمل سيرتك الذاتية بشكل احترافي مجانًا، شوف النتيجة فورًا ونزّلها PDF. من غير تسجيل، وبياناتك على جهازك فقط.">
+<style>
+:root{--ac:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f5;color:#1d2430;line-height:1.6}
+.app{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;max-width:1200px;margin:0 auto;padding:16px}
+.panel{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px #0001;align-self:start}
+h1{font-size:1.3rem;margin:0 0 4px}
+h3{margin:16px 0 6px;font-size:1rem}
+label{display:block;font-size:.85rem;color:#6b7585;margin:8px 0 3px}
+input,textarea,select,button{font:inherit;width:100%;padding:9px 11px;border:1px solid #dfe4ea;border-radius:10px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:700;margin-top:8px}
+button.sec{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+button.del{background:#fff;color:#d33;border:1px solid #eadada;width:auto;padding:4px 10px;margin:0}
+.blk{border:1px dashed #cfd6df;border-radius:12px;padding:10px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#paper{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:0 auto;padding:44px;box-shadow:0 2px 10px #0002;border-radius:4px}
+#paper h2{margin:0;font-size:2rem;color:var(--ac)}
+#paper .role{font-size:1.1rem;color:#555;margin-bottom:6px}
+#paper .ct{font-size:.9rem;color:#555;display:flex;flex-wrap:wrap;gap:4px 16px;padding-bottom:10px;border-bottom:3px solid var(--ac)}
+#paper h4{margin:20px 0 6px;color:var(--ac);font-size:1.05rem;border-bottom:1px solid #dde;padding-bottom:3px}
+#paper .it{margin-bottom:10px}
+#paper .it b{display:block}
+#paper .it small{color:#777}
+#paper p{margin:2px 0;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#eef3ff;color:var(--ac);padding:2px 10px;border-radius:99px;font-size:.88rem}
+@media(max-width:860px){.app{grid-template-columns:1fr}#paper{padding:22px;min-height:0}}
+@media print{body{background:#fff}.panel{display:none}.app{display:block;padding:0}#paper{box-shadow:none;max-width:none;padding:0}@page{margin:14mm}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="panel">
+ <h1>صانع السيرة الذاتية</h1>
+ <p style="color:#6b7585;margin:0">املا البيانات والمعاينة بتتحدث فورًا. بياناتك بتتحفظ على جهازك بس.</p>
+ <label>الاسم الكامل</label><input id="name">
+ <label>المسمى الوظيفي</label><input id="role">
+ <div class="two"><div><label>الموبايل</label><input id="phone" dir="ltr"></div><div><label>الإيميل</label><input id="email" dir="ltr"></div></div>
+ <div class="two"><div><label>المدينة</label><input id="city"></div><div><label>رابط (LinkedIn / موقع)</label><input id="link" dir="ltr"></div></div>
+ <label>نبذة عنك</label><textarea id="sum"></textarea>
+ <h3>الخبرات</h3><div id="exp"></div><button class="sec" id="addExp">+ إضافة خبرة</button>
+ <h3>التعليم</h3><div id="edu"></div><button class="sec" id="addEdu">+ إضافة مؤهل</button>
+ <label>المهارات (افصل بينها بفاصلة)</label><input id="skills">
+ <label>اللغات (افصل بينها بفاصلة)</label><input id="langs">
+ <label>لون القالب</label>
+ <select id="color"><option value="#2563eb">أزرق</option><option value="#0f9d73">أخضر</option><option value="#7c3aed">بنفسجي</option><option value="#c2410c">برتقالي</option><option value="#111827">أسود</option></select>
+ <button id="pdf">تنزيل PDF / طباعة</button>
+ <button class="sec" id="reset">مسح كل البيانات</button>
+</div>
+<div id="paper"></div>
+</div>
+<script>
+var K="cv-v1",$=function(i){return document.getElementById(i)};
+var D={name:"",role:"",phone:"",email:"",city:"",link:"",sum:"",skills:"",langs:"",color:"#2563eb",exp:[{t:"",c:"",d:"",x:""}],edu:[{t:"",c:"",d:""}]};
+try{var s=JSON.parse(localStorage.getItem(K));if(s)D=s}catch(e){}
+var F=["name","role","phone","email","city","link","sum","skills","langs","color"];
+F.forEach(function(k){$(k).value=D[k];$(k).oninput=function(){D[k]=this.value;up()}});
+function esc(t){var d=document.createElement("div");d.textContent=t||"";return d.innerHTML}
+function list(id,arr,fields){var w=$(id);w.innerHTML="";
+ arr.forEach(function(o,i){var b=document.createElement("div");b.className="blk";
+  fields.forEach(function(f){var l=document.createElement("label");l.textContent=f[1];var el=document.createElement(f[2]||"input");el.value=o[f[0]]||"";el.oninput=function(){o[f[0]]=this.value;up(true)};b.appendChild(l);b.appendChild(el)});
+  var d=document.createElement("button");d.className="del";d.textContent="حذف";d.onclick=function(){arr.splice(i,1);up();build()};b.appendChild(d);w.appendChild(b)})}
+function build(){
+ list("exp",D.exp,[["t","المسمى"],["c","الشركة"],["d","الفترة (مثال: 2022 - 2024)"],["x","وصف المهام والإنجازات","textarea"]]);
+ list("edu",D.edu,[["t","المؤهل / التخصص"],["c","الجامعة / المعهد"],["d","الفترة"]])}
+function chips(v){return v.split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<span>"+esc(x)+"</span>"}).join("")}
+function up(){
+ localStorage.setItem(K,JSON.stringify(D));
+ document.documentElement.style.setProperty("--ac",D.color);
+ var h="<h2>"+esc(D.name||"اسمك هنا")+"</h2><div class='role'>"+esc(D.role||"المسمى الوظيفي")+"</div><div class='ct'>";
+ [D.phone,D.email,D.city,D.link].forEach(function(v){if(v)h+="<span>"+esc(v)+"</span>"});h+="</div>";
+ if(D.sum)h+="<h4>نبذة</h4><p>"+esc(D.sum)+"</p>";
+ var ex=D.exp.filter(function(o){return o.t||o.c});
+ if(ex.length){h+="<h4>الخبرات</h4>";ex.forEach(function(o){h+="<div class='it'><b>"+esc(o.t)+(o.c?" | "+esc(o.c):"")+"</b><small>"+esc(o.d)+"</small><p>"+esc(o.x)+"</p></div>"})}
+ var ed=D.edu.filter(function(o){return o.t||o.c});
+ if(ed.length){h+="<h4>التعليم</h4>";ed.forEach(function(o){h+="<div class='it'><b>"+esc(o.t)+(o.c?" | "+esc(o.c):"")+"</b><small>"+esc(o.d)+"</small></div>"})}
+ if(D.skills.trim())h+="<h4>المهارات</h4><div class='chips'>"+chips(D.skills)+"</div>";
+ if(D.langs.trim())h+="<h4>اللغات</h4><div class='chips'>"+chips(D.langs)+"</div>";
+ $("paper").innerHTML=h}
+$("addExp").onclick=function(){D.exp.push({t:"",c:"",d:"",x:""});build();up()};
+$("addEdu").onclick=function(){D.edu.push({t:"",c:"",d:""});build();up()};
+$("pdf").onclick=function(){document.title=(D.name||"CV")+" - CV";window.print()};
+$("reset").onclick=function(){if(confirm("مسح كل البيانات؟")){localStorage.removeItem(K);location.reload()}};
+build();up();
+</script>
+</body>
+</html>
